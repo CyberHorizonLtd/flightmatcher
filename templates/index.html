@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Buddy Matcher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .frame {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .message {
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            font-weight: 500;
+            border-left: 4px solid #667eea;
+        }
+
+        .message.error {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-left-color: #ff6b6b;
+            color: #d63031;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        input[type="email"],
+        input[type="date"],
+        input[type="url"],
+        input[type="text"] {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="email"]:focus,
+        input[type="date"]:focus,
+        input[type="url"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-error {
+            border-color: #ff6b6b !important;
+            background: #fff8f8;
+        }
+
+        .field-error {
+            color: #d63031;
+            font-size: 0.88em;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .flight-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .checkbox-group:hover {
+            background: #f0f1f3;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-group span {
+            color: #333;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .checkbox-group strong {
+            color: #667eea;
+        }
+
+        button {
+            padding: 14px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            margin-top: 16px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 0.95em;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 10px;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+        }
+
+        .overlay.active {
+            display: flex;
+        }
+
+        .dialog {
+            width: 100%;
+            max-width: 560px;
+            background: white;
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+        }
+
+        .dialog h2 {
+            color: #1f2937;
+            margin-bottom: 12px;
+            font-size: 1.5em;
+        }
+
+        .dialog p {
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .dialog-note {
+            margin-top: 16px;
+            padding: 16px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 14px;
+        }
+
+        .dialog-summary {
+            margin-top: 18px;
+            padding: 18px;
+            border-radius: 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .dialog-summary ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dialog-summary li {
+            color: #334155;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .dialog-summary strong {
+            color: #0f172a;
+        }
+
+        .dialog-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .dialog-actions button {
+            flex: 1;
+            margin-top: 0;
+        }
+
+        .button-secondary {
+            background: #e2e8f0;
+            color: #1f2937;
+            box-shadow: none;
+        }
+
+        .button-secondary:hover {
+            box-shadow: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .flight-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .dialog {
+                padding: 22px 18px;
+            }
+
+            .dialog-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="frame">
+        <div class="container">
+            <div class="header">
+                <h1>✈️ Flight Buddy Matcher</h1>
+                <p>Find fellow travelers for your USA trip!</p>
+            </div>
+
+            {% if message %}
+                <div class="message{% if error %} error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endif %}
+
+            <form action="/register" method="post">
+                <div class="form-group">
+                    <label>Full Name (Family Name First)</label>
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Pelda Peter"
+                        value="{{ old_values.name if old_values is defined else '' }}"
+                        class="{% if field_errors.name %}input-error{% endif %}"
+                        required
+                    >
+                    {% if field_errors.name %}
+                        <div class="field-error">{{ field_errors.name }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        value="{{ old_values.email if old_values is defined else '' }}"
+                        class="{% if field_errors.email %}input-error{% endif %}"
+                        required
+                    >
+                    {% if field_errors.email %}
+                        <div class="field-error">{{ field_errors.email }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label>Facebook Profile Link</label>
+                    <input
+                        type="url"
+                        name="fb_link"
+                        placeholder="https://facebook.com/yourname"
+                        pattern="https://(www\.)?(facebook\.com|fb\.com)/.+"
+                        title="Use a Facebook profile link starting with https://facebook.com/ or https://fb.com/"
+                        value="{{ old_values.fb_link if old_values is defined else '' }}"
+                        class="{% if field_errors.fb_link %}input-error{% endif %}"
+                        required
+                    >
+                    {% if field_errors.fb_link %}
+                        <div class="field-error">{{ field_errors.fb_link }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label>Flight Numbers</label>
+                    <div class="flight-inputs">
+                        <div class="form-group" style="gap: 6px;">
+                            <input
+                                type="text"
+                                name="flight_hu"
+                                placeholder="Leaving Hungary"
+                                value="{{ old_values.flight_hu if old_values is defined else '' }}"
+                                class="{% if field_errors.flight_hu %}input-error{% endif %}"
+                                required
+                            >
+                            {% if field_errors.flight_hu %}
+                                <div class="field-error">{{ field_errors.flight_hu }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group" style="gap: 6px;">
+                            <input
+                                type="text"
+                                name="flight_usa"
+                                placeholder="Entering USA"
+                                value="{{ old_values.flight_usa if old_values is defined else '' }}"
+                                class="{% if field_errors.flight_usa %}input-error{% endif %}"
+                                required
+                            >
+                            {% if field_errors.flight_usa %}
+                                <div class="field-error">{{ field_errors.flight_usa }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Flight Dates</label>
+                    <div class="flight-inputs">
+                        <input type="date" name="flight_hu_date" value="{{ old_values.flight_hu_date if old_values is defined else '' }}" required>
+                        <input type="date" name="flight_usa_date" value="{{ old_values.flight_usa_date if old_values is defined else '' }}" required>
+                    </div>
+                </div>
+
+                <label class="checkbox-group">
+                    <input type="checkbox" name="only_full_match" {% if old_values.only_full_match %}checked{% endif %}>
+                    <span>Only notify me if <strong>both</strong> flights match</span>
+                </label>
+
+                <label class="checkbox-group">
+                    <input type="checkbox" name="privacy_consent" {% if old_values.privacy_consent %}checked{% endif %} required>
+                    <span>I agree to the <a href="/privacy" style="color: #667eea; text-decoration: underline;">Privacy Policy</a> and understand my data will be deleted no later than the next August 31</span>
+                </label>
+
+                <button type="submit">Find My Travel Buddies</button>
+            </form>
+        </div>
+
+        <div class="footer">
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/request-delete">Delete My Data</a>
+        </div>
+    </div>
+
+    <div class="overlay" id="consentOverlay" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+        <div class="dialog">
+            <h2 id="consentTitle">Confirm Data Sharing</h2>
+            <p>
+                By continuing, you instruct Flight Buddy Matcher to process the registration details below and make your submitted identity, contact, and flight information available to travelers matched to your journey for the purpose of facilitating contact between travel buddies.
+            </p>
+
+            <div class="dialog-note">
+                <p>
+                    This includes your email address, Facebook profile link, flight numbers, and flight dates. These details may be shown to matched travelers on the relevant flight group page.
+                </p>
+            </div>
+
+            <div class="dialog-summary">
+                <ul>
+                    <li><strong>Name:</strong> <span id="summaryName"></span></li>
+                    <li><strong>Email:</strong> <span id="summaryEmail"></span></li>
+                    <li><strong>Facebook profile:</strong> <span id="summaryFacebook"></span></li>
+                    <li><strong>Leaving Hungary:</strong> <span id="summaryFlightHu"></span></li>
+                    <li><strong>Leaving date:</strong> <span id="summaryFlightHuDate"></span></li>
+                    <li><strong>Entering USA:</strong> <span id="summaryFlightUsa"></span></li>
+                    <li><strong>Arrival date:</strong> <span id="summaryFlightUsaDate"></span></li>
+                </ul>
+            </div>
+
+            <div class="dialog-actions">
+                <button type="button" class="button-secondary" id="cancelConsent">Go Back</button>
+                <button type="button" id="confirmConsent">I Confirm and Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const registrationForm = document.querySelector('form[action="/register"]');
+        const consentOverlay = document.getElementById("consentOverlay");
+        const confirmConsentButton = document.getElementById("confirmConsent");
+        const cancelConsentButton = document.getElementById("cancelConsent");
+
+        const summaryFields = {
+            name: document.getElementById("summaryName"),
+            email: document.getElementById("summaryEmail"),
+            facebook: document.getElementById("summaryFacebook"),
+            flightHu: document.getElementById("summaryFlightHu"),
+            flightHuDate: document.getElementById("summaryFlightHuDate"),
+            flightUsa: document.getElementById("summaryFlightUsa"),
+            flightUsaDate: document.getElementById("summaryFlightUsaDate")
+        };
+
+        let submissionConfirmed = false;
+
+        function fillSummary() {
+            const formData = new FormData(registrationForm);
+            summaryFields.name.textContent = formData.get("name") || "Not provided";
+            summaryFields.email.textContent = formData.get("email") || "Not provided";
+            summaryFields.facebook.textContent = formData.get("fb_link") || "Not provided";
+            summaryFields.flightHu.textContent = formData.get("flight_hu") || "Not provided";
+            summaryFields.flightHuDate.textContent = formData.get("flight_hu_date") || "Not provided";
+            summaryFields.flightUsa.textContent = formData.get("flight_usa") || "Not provided";
+            summaryFields.flightUsaDate.textContent = formData.get("flight_usa_date") || "Not provided";
+        }
+
+        function openOverlay() {
+            fillSummary();
+            consentOverlay.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeOverlay() {
+            consentOverlay.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        registrationForm.addEventListener("submit", (event) => {
+            if (submissionConfirmed) {
+                return;
+            }
+
+            event.preventDefault();
+
+            if (!registrationForm.reportValidity()) {
+                return;
+            }
+
+            openOverlay();
+        });
+
+        confirmConsentButton.addEventListener("click", () => {
+            submissionConfirmed = true;
+            closeOverlay();
+            registrationForm.submit();
+        });
+
+        cancelConsentButton.addEventListener("click", () => {
+            closeOverlay();
+        });
+
+        consentOverlay.addEventListener("click", (event) => {
+            if (event.target === consentOverlay) {
+                closeOverlay();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && consentOverlay.classList.contains("active")) {
+                closeOverlay();
+            }
+        });
+    </script>
+</body>
+</html>

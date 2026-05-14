@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Deleted - Flight Buddy Matcher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.18), transparent 30%),
+                linear-gradient(145deg, #1f6f78 0%, #2f8f83 50%, #77ba99 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .frame {
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 28px;
+            box-shadow: 0 24px 60px rgba(17, 24, 39, 0.22);
+            padding: 34px;
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 3.5rem;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .success-box {
+            margin: 24px 0;
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: #ecfdf3;
+            border: 1px solid #b7f3ce;
+            color: #166534;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 22px;
+            border-radius: 999px;
+            padding: 14px 22px;
+            background: linear-gradient(135deg, #18585e 0%, #2f8f83 100%);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer {
+            margin-top: 16px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.95rem;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="frame">
+        <div class="card">
+            <div class="icon">✓</div>
+            <h1>Your Data Has Been Deleted</h1>
+
+            <div class="success-box">
+                Your account and the stored travel data attached to it were permanently removed.
+            </div>
+
+            <p>You will no longer receive match notifications from this registration.</p>
+            <p style="margin-top: 10px;">If you want to use the service again later, you can register again from the home page.</p>
+
+            <a href="/" class="btn">Back to Home</a>
+        </div>
+
+        <div class="footer">
+            <a href="/">Home</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/request-delete">Delete My Data</a>
+        </div>
+    </div>
+</body>
+</html>

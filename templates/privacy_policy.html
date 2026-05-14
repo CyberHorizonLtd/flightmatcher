@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Flight Buddy Matcher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                radial-gradient(circle at top right, rgba(255, 255, 255, 0.16), transparent 28%),
+                linear-gradient(140deg, #163a79 0%, #6240a8 48%, #ef7156 100%);
+            min-height: 100vh;
+            padding: 24px;
+            color: #1f2937;
+        }
+
+        .shell {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+            color: #ffffff;
+        }
+
+        .topbar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
+            gap: 22px;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 28px;
+            box-shadow: 0 24px 60px rgba(17, 24, 39, 0.22);
+            padding: 34px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin: 26px 0 12px;
+            color: #243b7a;
+        }
+
+        p, li {
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        ul {
+            margin: 0 0 0 20px;
+        }
+
+        li + li {
+            margin-top: 8px;
+        }
+
+        .callout {
+            margin: 22px 0;
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #edf4ff 0%, #fff1e8 100%);
+            border: 1px solid #d9e6ff;
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        .helper {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .message {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: #e8fff2;
+            border: 1px solid #b7f3ce;
+            color: #166534;
+            line-height: 1.6;
+        }
+
+        .message.error {
+            background: #fff2f2;
+            border-color: #ffcaca;
+            color: #b42318;
+        }
+
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #3559c7;
+            box-shadow: 0 0 0 4px rgba(53, 89, 199, 0.13);
+        }
+
+        button,
+        .btn {
+            display: inline-block;
+            border: none;
+            border-radius: 999px;
+            padding: 14px 22px;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover,
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2649ad 0%, #6b3fc4 100%);
+            color: #ffffff;
+            box-shadow: 0 16px 28px rgba(66, 69, 170, 0.24);
+        }
+
+        .btn-secondary {
+            background: #edf2ff;
+            color: #243b7a;
+        }
+
+        .tiny {
+            color: #64748b;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 0.95rem;
+        }
+
+        .footer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 10px;
+        }
+
+        @media (max-width: 860px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 16px;
+            }
+
+            .panel {
+                padding: 24px 20px;
+                border-radius: 22px;
+            }
+
+            h1 {
+                font-size: 1.95rem;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <div class="topbar">
+            <div>Flight Buddy Matcher</div>
+            <div>
+                <a href="/">Home</a>
+                <a href="#delete-request">Delete My Data</a>
+            </div>
+        </div>
+
+        <div class="layout">
+            <section class="panel">
+                <h1>Privacy Policy</h1>
+                <p class="intro">
+                    We collect a small amount of travel information so we can match people on the same trip and help them find travel buddies.
+                </p>
+
+                <h2>What we collect</h2>
+                <ul>
+                    <li>Your name so matched travelers can identify you in the travel group.</li>
+                    <li>Your email address so we can send match alerts and privacy messages.</li>
+                    <li>Your Facebook profile link so other travelers can contact you.</li>
+                    <li>Your flight numbers so we can place you into the right buddy groups.</li>
+                    <li>Your flight dates so we can distinguish same-number flights on different days.</li>
+                    <li>Your registration time so we can enforce retention and deletion rules.</li>
+                </ul>
+
+                <h2>Why we collect it</h2>
+                <ul>
+                    <li>To match travelers flying on the same route.</li>
+                    <li>To notify you when a matching traveler joins.</li>
+                    <li>To let travelers on the same flight find and contact each other.</li>
+                </ul>
+
+                <h2>How your data is used</h2>
+                <ul>
+                    <li>Your details are stored in the app database.</li>
+                    <li>Your submitted contact details may be visible to other travelers on your personal travel-group page.</li>
+                    <li>Your name may be shown in abbreviated form there, using the family-name initial and your given name.</li>
+                    <li>Your email address is used by the mail service only to deliver app emails.</li>
+                    <li>Your data is not sold or rented.</li>
+                </ul>
+
+                <div class="callout">
+                    <strong>Retention rule:</strong> your data is kept only until the next <strong>August 31</strong> at the latest, unless you ask us to delete it earlier.
+                </div>
+
+                <h2>Your choices</h2>
+                <ul>
+                    <li>You can decide whether to register at all.</li>
+                    <li>You can request a live delete link at any time.</li>
+                    <li>You can contact <strong>{{ contact_email }}</strong> if you need privacy help.</li>
+                </ul>
+
+                <h2>Security note</h2>
+                <p>
+                    We try to protect the data we store, but no online system is perfect. If you no longer want to appear in the app, use the delete flow below.
+                </p>
+
+                <p class="tiny" style="margin-top: 28px;">Last updated: May 14, 2026</p>
+            </section>
+
+            <aside class="panel" id="delete-request">
+                <h2 class="card-title">Send Me a Delete Link</h2>
+                <p class="helper">
+                    Enter your registered email address and we will send a secure delete email. The live delete link inside that email works for 15 minutes.
+                </p>
+
+                {% if message %}
+                    <div class="message{% if error %} error{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endif %}
+
+                <form action="/request-delete" method="post" class="stack">
+                    <div class="field">
+                        <label for="delete-email">Email address</label>
+                        <input
+                            id="delete-email"
+                            type="email"
+                            name="email"
+                            value="{{ request_email }}"
+                            placeholder="you@example.com"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-primary">Email Me a Delete Link</button>
+                </form>
+
+                <p class="tiny" style="margin-top: 16px;">
+                    The email contains one delete button and removes your stored travel data after confirmation.
+                </p>
+
+                <div style="margin-top: 22px;">
+                    <a href="/" class="btn btn-secondary">Back to Home</a>
+                </div>
+            </aside>
+        </div>
+
+        <div class="footer">
+            <a href="/">Home</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/request-delete">Delete My Data</a>
+        </div>
+    </div>
+</body>
+</html>

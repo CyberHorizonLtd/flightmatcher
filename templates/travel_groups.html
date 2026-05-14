@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Travel Groups - Flight Buddy Matcher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(255, 255, 255, 0.17), transparent 26%),
+                linear-gradient(145deg, #17306d 0%, #52419c 45%, #d0615f 100%);
+            padding: 24px;
+            color: #111827;
+        }
+
+        .shell {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 18px;
+            color: white;
+        }
+
+        .topbar a,
+        .footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .hero {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 28px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        .hero p {
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .journey {
+            margin-top: 20px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .journey-chip {
+            padding: 12px 16px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #2947a9;
+            font-weight: 700;
+        }
+
+        .notice {
+            margin-top: 20px;
+            padding: 16px 18px;
+            border-radius: 16px;
+            background: #fff8eb;
+            border: 1px solid #f5d8a7;
+            color: #92400e;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 28px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+            padding: 28px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 1.45rem;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .flight-number {
+            color: #4f46e5;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .count {
+            white-space: nowrap;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 700;
+        }
+
+        .members {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .member {
+            border-radius: 20px;
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .member.me {
+            background: linear-gradient(135deg, #eef2ff 0%, #fff2f0 100%);
+            border-color: #c7d2fe;
+        }
+
+        .member-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .member-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .badge {
+            border-radius: 999px;
+            padding: 7px 12px;
+            background: #2947a9;
+            color: white;
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        .member-email {
+            color: #334155;
+            word-break: break-word;
+            margin-bottom: 8px;
+        }
+
+        .member a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer {
+            margin-top: 18px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .footer a {
+            margin: 0 10px;
+        }
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 16px;
+            }
+
+            .hero,
+            .card {
+                padding: 22px 18px;
+                border-radius: 22px;
+            }
+
+            .topbar,
+            .card-header,
+            .member-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <div class="topbar">
+            <div>Flight Buddy Matcher</div>
+            <div>
+                <a href="/">Home</a>
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/request-delete">Delete My Data</a>
+            </div>
+        </div>
+
+        <section class="hero">
+            <h1>My Travel Groups</h1>
+            <p>
+                This personal page highlights you inside both of your travel groups so you can see who shares your leaving flight from Hungary and your arriving flight to the USA.
+            </p>
+
+            <div class="journey">
+                <div class="journey-chip">Traveler: {{ current_user.name or current_user.public_name }}</div>
+                <div class="journey-chip">Leaving Hungary: {{ current_user.flight_hu }} on {{ current_user.flight_hu_date }}</div>
+                <div class="journey-chip">Arriving USA: {{ current_user.flight_usa }} on {{ current_user.flight_usa_date }}</div>
+            </div>
+
+            <div class="notice">
+                Anyone with this personal link can see the group data on this page, so only forward it if you want them to access your travel groups.
+            </div>
+        </section>
+
+        <section class="grid">
+            {% for group in [leaving_group, arriving_group] %}
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2>{{ group.title }}</h2>
+                            <div class="flight-number">Flight {{ group.flight_number }}</div>
+                            <div style="margin-top: 6px; color: #64748b; font-weight: 600;">Date {{ group.flight_date }}</div>
+                        </div>
+                        <div class="count">{{ group.members|length }} traveler{% if group.members|length != 1 %}s{% endif %}</div>
+                    </div>
+
+                    <div class="members">
+                        {% for member in group.members %}
+                            <div class="member{% if member.is_me %} me{% endif %}">
+                                <div class="member-top">
+                                    <div class="member-name">{{ member.public_name }}</div>
+                                    {% if member.is_me %}
+                                        <div class="badge">Me</div>
+                                    {% endif %}
+                                </div>
+                                <div class="member-email">{{ member.email }}</div>
+                                <a href="{{ member.fb_link }}" target="_blank" rel="noopener noreferrer">Open Facebook Profile</a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+
+        <div class="footer">
+            <a href="/">Home</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/request-delete">Delete My Data</a>
+        </div>
+    </div>
+</body>
+</html>

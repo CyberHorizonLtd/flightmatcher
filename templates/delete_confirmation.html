@@ -226,6 +226,19 @@
                     window.location.href = "/privacy#delete-request";
                 }
             }, 1000);
+
+            const deleteConfirmForm = document.querySelector('form[method="post"]');
+            if (deleteConfirmForm) {
+                deleteConfirmForm.addEventListener('submit', function() {
+                    const btn = this.querySelector('button[type="submit"]');
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.textContent = 'Processing...';
+                        btn.style.opacity = '0.7';
+                        btn.style.cursor = 'not-allowed';
+                    }
+                });
+            }
         </script>
     {% endif %}
 </body>

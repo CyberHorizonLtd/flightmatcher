@@ -335,5 +335,20 @@
             <a href="/request-delete">Delete My Data</a>
         </div>
     </div>
+
+    <script>
+        const deleteForm = document.querySelector('form[action="/request-delete"]');
+        if (deleteForm) {
+            deleteForm.addEventListener('submit', function() {
+                const btn = this.querySelector('button[type="submit"]');
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = 'Processing...';
+                    btn.style.opacity = '0.7';
+                    btn.style.cursor = 'not-allowed';
+                }
+            });
+        }
+    </script>
 </body>
 </html>

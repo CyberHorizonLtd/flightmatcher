@@ -519,7 +519,16 @@
 
         confirmConsentButton.addEventListener("click", () => {
             submissionConfirmed = true;
-            closeOverlay();
+
+            // Show loading state
+            confirmConsentButton.disabled = true;
+            confirmConsentButton.textContent = "Processing...";
+            confirmConsentButton.style.opacity = "0.7";
+            confirmConsentButton.style.cursor = "not-allowed";
+
+            // Note: intentionally NOT calling closeOverlay() here
+            // so the user can see the processing state and isn't tempted
+            // to click the main submit button again before the page navigates
             registrationForm.submit();
         });
 
